@@ -149,3 +149,9 @@ Asset expansion request (Aug 1, 2026): Fill the remaining art gaps, improve atla
 - Reordered the portable-glass composite so the glass shell renders first and the masked liquid/effects remain visible inside it, removing the duplicate opaque glass pass that hid completed drinks.
 - Repositioned the pour hand so its bottle spout meets the glass opening. The raster stream is now narrow, begins at the spout, and dynamically ends at the current liquid surface with a small surface-impact splash; the former fixed effect centered over the glass was removed.
 - Visual QA confirmed that every HUD value fits its illustrated compartment, the pour travels from the bottle spout to the changing liquid surface, and finished drinks visibly retain their liquid, meniscus, ice, fizz, bubbles, foam, tint, and condensation. JavaScript syntax validation, the 25-asset embedded-art audit, the gameplay probe, and the supplied Playwright client all passed with zero browser errors.
+
+## External art folder (Aug 5, 2026)
+
+- Extracted all 25 embedded base64 images out of `index.html` into `art/` with subfolders: `backgrounds/`, `characters/`, `hands/`, `props/`, `ui/`, `fx/`.
+- `index.html` now loads assets via relative paths (e.g. `art/backgrounds/bg.webp`); HTML size dropped from ~38 MB to ~167 KB.
+- Local static serve confirmed HTTP 200 for index and representative art files in each folder.
